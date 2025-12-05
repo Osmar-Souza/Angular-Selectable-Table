@@ -1,0 +1,32 @@
+<div
+  class="table-container"
+  (mouseup)="onMouseUp()"
+  (mouseleave)="onMouseUp()"
+  (keydown)="onKeyDown($event)"
+  tabindex="0"
+>
+  <button type="button" (click)="copySelection()">Copiar selecionados</button>
+  <button type="button" (click)="clearSelection()">Apagar selecionados</button>
+
+  <table class="sheet">
+    <tbody>
+      @for (row of data; track row; let rowIndex = $index) {
+      <tr>
+        @for (cell of row; track cell; let colIndex = $index) {
+        <td
+          (mousedown)="onMouseDown(rowIndex, colIndex, $event)"
+          (mouseover)="onMouseOver(rowIndex, colIndex, $event)"
+          [class.selected]="isCellSelected(rowIndex, colIndex)"
+        >
+          <input
+            type="text"
+            [value]="cell"
+            (input)="onCellInput($event, rowIndex, colIndex)"
+          />
+        </td>
+        }
+      </tr>
+      }
+    </tbody>
+  </table>
+</div>
