@@ -29,3 +29,20 @@ O objetivo é oferecer uma solução **leve, customizável** e **totalmente cons
 
 ## 📂 Estrutura básica
 
+src/app/new-table/
+│── new-table.component.ts
+│── new-table.component.html
+│── new-table.component.scss
+
+---
+
+## 🛠 Como executar o projeto
+
+1. Instale as dependências:
+
+```bash
+npm install
+
+ng serve -o
+
+http://localhost:4200/
